@@ -20,8 +20,8 @@
 	branch = next
 [submodule "NFs/smf"]
 	path = NFs/smf
-	url = https://github.com/nycu-ucr/smf.git
-	branch = feat/nr-dc
+	url = https://github.com/yummycoder/smf.git
+	branch = merge/nrdc
 [submodule "NFs/udm"]
 	path = NFs/udm
 	url = https://github.com/nycu-ucr/udm.git
@@ -36,7 +36,7 @@
 	branch = next
 [submodule "onvm-upf"]
 	path = NFs/onvm-upf
-	url = https://github.com/nycu-ucr/onvm-upf.git
+	url = https://github.com/yummycoder/onvm-upf.git
 [submodule "xio"]
 	path = NFs/xio
 	url = https://github.com/nycu-ucr/onvmpoller.git
@@ -51,4 +51,5 @@
 	url = https://github.com/openairinterface/openairinterface5g.git
 [submodule "NFs/n3iwf"]
 	path = NFs/n3iwf
-	url = https://github.com/free5gc/n3iwf.git
+	url = https://github.com/yummycoder/n3iwf.git
+	branch = feat/n3iwf-sn
