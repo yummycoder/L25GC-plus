@@ -1,30 +1,18 @@
 #!/bin/bash
-set -e
+# No `set -e`: cleanup must always reach the Mongo drop even if the kill step
+# returns non-zero (e.g. a PID already gone). The Mongo NfProfile drop is the
+# load-bearing step — SIGKILL never deregisters, so stale profiles otherwise
+# accumulate until NF discovery bloats and SMF<->NRF hangs.
 
-# Define regex patterns to match relevant NF and client/server processes
 NF_PROCESSES="(mgr|amf|nrf|ausf|udm|udr|pcf|nssf|smf|chf|upf)"
-# SIMPLE_PROCESSES="(./server|./client)"
-# HTTP_PROCESSES="(./http_server|./http_client)"
-# TP_PROCESSES="(./tp_server|./tp_client)"
 
-# Kill matching processes
 echo "Killing NF and test processes..."
-pids=$(ps -eo pid,cmd | egrep "$NF_PROCESSES" | awk '{print $1}')
+pids=$(ps -eo pid,cmd | egrep "$NF_PROCESSES" | egrep -v 'egrep|stop_cn' | awk '{print $1}')
 if [ -n "$pids" ]; then
-    echo "$pids" | xargs -r sudo kill -9
+    echo "$pids" | xargs -r sudo kill -9 2>/dev/null || true
 fi
+sleep 2
 
-# Kill tmux session if it exists
-# tmux has-session -t l25gc 2>/dev/null && tmux kill-session -t l25gc
-
-# Delete GTP link if it exists
-# sudo ip link del upfgtp 2>/dev/null
-
-# Clean IPC queues and UNIX domain socket
-# sudo rm -f /dev/mqueue/* 2>/dev/null
-# sudo rm -f /tmp/free5gc_unix_sock
-
-# Clear MongoDB data for Free5GC
 echo "Dropping MongoDB collections..."
 mongosh --quiet --eval '
 db.getSiblingDB("free5gc").NfProfile.drop();
@@ -34,4 +22,6 @@ db.getSiblingDB("free5gc").policyData.subsToNotify.drop();
 db.getSiblingDB("free5gc").exposureData.subsToNotify.drop();
 '
 
+left=$(mongosh --quiet --eval 'db.getSiblingDB("free5gc").NfProfile.countDocuments({})')
+echo "NfProfile documents remaining: ${left}"
 echo "Cleanup complete."

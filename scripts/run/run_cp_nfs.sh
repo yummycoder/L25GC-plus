@@ -11,7 +11,7 @@ run_nf() {
 mkdir -p log
 
 run_nf nrf 5
-run_nf amf 6
+N3IWF_SN_ENABLE=1 N3IWF_SN_ULTEID=3 run_nf amf 6
 run_nf smf 7
 run_nf udr 8
 run_nf pcf 9

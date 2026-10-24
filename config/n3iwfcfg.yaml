@@ -68,6 +68,17 @@ configuration:
     retransmitTime: 2s
     maxRetransmits: 3
 
+  mnAnchoredSN:
+    enable: true
+    kn3iwfHex: "0360db01df76bcf83e482bf356d87349811273687f48eb0204d8f1829982e10e"
+    testSession:
+      pduSessionID: 10
+      qfis: [1]
+      uplinkTEID: 1
+      upfN3Address: "192.168.4.2"
+      securityIntegrity: true
+      securityCipher: false
+
 logger: # log output setting
   enable: true # true or false
   level: info # how detailed to output, value: trace, debug, info, warn, error, fatal, panic
