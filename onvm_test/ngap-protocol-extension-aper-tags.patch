@@ -1,0 +1,31 @@
+diff --git a/ngapType/ProtocolExtensionField.go b/ngapType/ProtocolExtensionField.go
+index 58946fe..ab5f5eb 100644
+--- a/ngapType/ProtocolExtensionField.go
++++ b/ngapType/ProtocolExtensionField.go
+@@ -1087,7 +1087,7 @@ const (
+ 
+ type PathSwitchRequestAcknowledgeTransferExtIEsExtensionValue struct {
+ 	Present                       int
+-	AdditionalNGUUPTNLInformation *UPTransportLayerInformationPairList /* Do not find the Reference Field Value */
++	AdditionalNGUUPTNLInformation *UPTransportLayerInformationPairList `aper:"referenceFieldValue:154"`
+ }
+ 
+ type PathSwitchRequestSetupFailedTransferExtIEs struct {
+@@ -1117,7 +1117,7 @@ const (
+ 
+ type PathSwitchRequestTransferExtIEsExtensionValue struct {
+ 	Present                              int
+-	AdditionalDLQosFlowPerTNLInformation *QosFlowPerTNLInformationList /* Do not find the Reference Field Value */
++	AdditionalDLQosFlowPerTNLInformation *QosFlowPerTNLInformationList `aper:"referenceFieldValue:155"`
+ }
+ 
+ type PathSwitchRequestUnsuccessfulTransferExtIEs struct {
+@@ -1373,7 +1373,7 @@ const (
+ 
+ type PDUSessionResourceModifyResponseTransferExtIEsExtensionValue struct {
+ 	Present                       int
+-	AdditionalNGUUPTNLInformation *UPTransportLayerInformationPairList /* Do not find the Reference Field Value */
++	AdditionalNGUUPTNLInformation *UPTransportLayerInformationPairList `aper:"referenceFieldValue:154"`
+ }
+ 
+ type PDUSessionResourceModifyIndicationTransferExtIEs struct {
