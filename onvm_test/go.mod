@@ -232,3 +232,5 @@ require (
 // 	github.com/free5gc/udm => ../NFs/udm
 // 	github.com/free5gc/udr => ../NFs/udr
 // )
+
+replace github.com/nycu-ucr/ngap => ../ngap-patched
