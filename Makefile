@@ -56,8 +56,16 @@ $(GO_BIN_PATH)/%: $(NF_GO_FILES)
 # Go does not track changes to external C archives in its build cache.
 # Recompile when the native SCTP archive is newer than the NF binary.
 	@echo "Start building $(@F)...."
+# Go >= 1.23 rejects -overlay on GOMODCACHE files: NFs whose go directive is
+# >= 1.23 get the same patches through a -modfile with replaced module copies.
 	cd $(GO_SRC_PATH)/$(@F)/cmd && \
-	CGO_ENABLED=1 go build $(if $(filter $(N2_SCTP_LIB),$?),-a) $(if $(filter $(@F),$(PATCHED_GO_NF)),-overlay=$(ROOT_PATH)/$(OPENAPI_OVERLAY)) -gcflags "$(GCFLAGS)" -ldflags "$(LDFLAGS)" -o $(ROOT_PATH)/$@ main.go
+	patch_flag=; \
+	if [ -n "$(filter $(@F),$(PATCHED_GO_NF))" ]; then \
+	  if printf '%s\n' 1.23 "$$(awk '$$1=="go"{print $$2}' ../go.mod)" | sort -V -C; then \
+	    patch_flag="-modfile=$$(python3 $(ROOT_PATH)/scripts/build/patched_modfile.py $(@F))" || exit 1; \
+	  else patch_flag="-overlay=$(ROOT_PATH)/$(OPENAPI_OVERLAY)"; fi; \
+	fi; \
+	CGO_ENABLED=1 go build $(if $(filter $(N2_SCTP_LIB),$?),-a) $$patch_flag -gcflags "$(GCFLAGS)" -ldflags "$(LDFLAGS)" -o $(ROOT_PATH)/$@ main.go
 
 vpath %.go $(addprefix $(GO_SRC_PATH)/, $(GO_NF))
 
