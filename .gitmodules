@@ -1,7 +1,7 @@
 [submodule "NFs/amf"]
 	path = NFs/amf
-	url = https://github.com/nycu-ucr/amf.git
-	branch = next
+	url = https://github.com/yummycoder/amf.git
+	branch = feat/mn-anchored-sn-shm
 [submodule "NFs/ausf"]
 	path = NFs/ausf
 	url = https://github.com/nycu-ucr/ausf.git
@@ -37,9 +37,11 @@
 [submodule "onvm-upf"]
 	path = NFs/onvm-upf
 	url = https://github.com/yummycoder/onvm-upf.git
+	branch = feat/n3iwf-nrdc-shm
 [submodule "xio"]
 	path = NFs/xio
 	url = https://github.com/nycu-ucr/onvmpoller.git
+	branch = nrdc-test
 [submodule "webconsole"]
 	path = webconsole
 	url = https://github.com/free5gc/webconsole.git
@@ -52,4 +54,4 @@
 [submodule "NFs/n3iwf"]
 	path = NFs/n3iwf
 	url = https://github.com/yummycoder/n3iwf.git
-	branch = feat/n3iwf-sn
+	branch = feat/n3iwf-sn-shm

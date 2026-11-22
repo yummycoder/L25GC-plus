@@ -13,3 +13,10 @@ latancies.txt
 # IDEs
 .idea/
 .vscode/
+
+# Generated Go source overlay for the pinned OpenAPI cache patch
+/build/openapi-oauth-overlay*.json
+/scripts/build/__pycache__/
+
+# Generated native SCTP library and upstream build tree
+/build/n2-usrsctp/

@@ -3,13 +3,23 @@ info:
   description: N3IWF initial local configuration
 
 configuration:
+  # Same-host N2: NGAP/SCTP/IPv4 over the existing ONVM memory domain.
+  # Start AMF before N3IWF. No automatic transport fallback.
+  n2Transport: sctp-shm
+  n2SharedMemory:
+    name: N2_SCTP
+    localIPs: [192.168.2.2]
+    peerIPs: [192.168.1.2]
+    port: 38412
+    dscp: 0
+    writeTimeout: 5s
   n3iwfInformation:
     globalN3IWFID: # ID used to globally identify an N3IWF
       plmnID: # Public Land Mobile Network ID, <PLMN ID> = <MCC><MNC>
         mcc: 208 # Mobile Country Code (3 digits string, digit: 0~9)
         mnc: 93 # Mobile Network Code (2 or 3 digits string, digit: 0~9)
       n3iwfID: 135 # ID used to identify an N3IWF in PLMN (uinteger, range: 0~65535)
-    name: free5GC_N3IWF # The name of this N3IWF
+    name: free5GC-N3IWF # The name of this N3IWF
     supportedTAList: # Tracking Area supported by this N3IWF
       - tac: 000001 # Tracking Area Code (3 bytes hex string, range: 000000~FFFFFF)
         broadcastPlmnList: # Refer to TS 38.413
@@ -41,7 +51,12 @@ configuration:
   # --- N3 Interfaces ---
   # Logical N3 carried only inside ONVM mbufs.
   n3iwfGtpBindAddress: 192.168.4.1
-  n3iwfDpControlSocket: /run/l25gc/n3iwf-dp.sock
+  # DPDK memzone/rings; CP and DP share the ONVM primary's memory domain.
+  n3iwfUpControlName: N3DP_CTRL
+  # Lcore 15 must be distinct from manager, UPF and N3IWF-UP lcores.
+  # Match --file-prefix / --legacy-mem / --single-file-segments if used by primary.
+  n3iwfUpEalArgs: ["-l", "15", "-n", "3"]
+  n3iwfUpControlTrace: false
 
   fqdn: n3iwf.free5gc.org # FQDN of this N3IWF
 
