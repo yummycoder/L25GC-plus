@@ -20,8 +20,8 @@
 	branch = next
 [submodule "NFs/smf"]
 	path = NFs/smf
-	url = https://github.com/nycu-ucr/smf.git
-	branch = feat/nr-dc
+	url = https://github.com/yummycoder/smf.git
+	branch = fix/nrdc-modind-default-flow
 [submodule "NFs/udm"]
 	path = NFs/udm
 	url = https://github.com/nycu-ucr/udm.git
@@ -36,7 +36,8 @@
 	branch = next
 [submodule "onvm-upf"]
 	path = NFs/onvm-upf
-	url = https://github.com/nycu-ucr/onvm-upf.git
+	url = https://github.com/yummycoder/onvm-upf.git
+	branch = fix/upf-arp-hold
 [submodule "xio"]
 	path = NFs/xio
 	url = https://github.com/nycu-ucr/onvmpoller.git
